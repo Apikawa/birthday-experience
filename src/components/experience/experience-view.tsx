@@ -1,14 +1,18 @@
-import Image from "next/image";
-import type { PointerEvent as ReactPointerEvent } from "react";
+"use client";
 
 import { birthdayConfig } from "@/config/birthday.config";
-import { publicAssetPath } from "@/config/paths";
 import { creatorChannelSnapshot } from "@/data/creator-channel.generated";
 import type { ExperienceState } from "@/types/experience";
 import type { MediaPlaybackStatus } from "@/types/media";
 
 import { CreatorShowcaseView } from "./creator-showcase-view";
 import showcaseStyles from "./creator-showcase-view.module.css";
+import {
+  BirthdayGreetingSection,
+  FinalCelebrationSection,
+  PlayerIdentitySection,
+} from "./journey-sections";
+import type { CelebrationPreparationStage } from "./lazy-celebration-scene";
 import { isMusicPlayerVisible } from "./music-player";
 import styles from "./experience-shell.module.css";
 
@@ -22,6 +26,9 @@ type ExperienceViewProps = {
   onContinueToIdentity: () => void;
   onContinueFromIdentity: () => void;
   onContinueToCelebration: () => void;
+  onExploreFullExperience: () => void;
+  preparationStage: CelebrationPreparationStage;
+  showSceneFallback: boolean;
 };
 
 function formatPlaybackStatus(status: MediaPlaybackStatus): string {
@@ -38,6 +45,23 @@ function formatPlaybackStatus(status: MediaPlaybackStatus): string {
   return labels[status];
 }
 
+function describePreparationStage(
+  stage: CelebrationPreparationStage,
+): string {
+  const descriptions: Record<CelebrationPreparationStage, string> = {
+    "loading-module": "Loading 3D components…",
+    "creating-context": "Initializing WebGL…",
+    "preparing-scene": "Preparing the environment…",
+    "compiling-shaders": "Compiling shaders…",
+    "rendering-first-frame": "Rendering the trophy…",
+    ready: "Celebration ready.",
+    fallback: "Continuing with the lightweight trophy…",
+    error: "Continuing with the lightweight trophy…",
+  };
+
+  return descriptions[stage];
+}
+
 export function ExperienceView({
   state,
   jumpscareStatus,
@@ -48,6 +72,9 @@ export function ExperienceView({
   onContinueToIdentity,
   onContinueFromIdentity,
   onContinueToCelebration,
+  onExploreFullExperience,
+  preparationStage,
+  showSceneFallback,
 }: ExperienceViewProps) {
   const hasMusicDock = isMusicPlayerVisible(state);
 
@@ -142,18 +169,30 @@ export function ExperienceView({
             <div className={styles.controlMeta}>
               <span className={styles.statusDot} aria-hidden="true" />
 
-              <p className={styles.status} role="status" aria-live="polite">
-                Video status: {formatPlaybackStatus(jumpscareStatus)}
-              </p>
-            </div>
+              <div className={styles.statusCopy}>
+                <span className={styles.controlLabel} aria-hidden="true">
+                  VIDEO STATUS
+                </span>
 
-            {jumpscareStatus === "blocked" && (
-              <div className={styles.blockedPanel}>
-                <p>
-                  Your browser blocked autoplay. Click the button below to play
-                  the video with sound.
+                <p
+                  className={styles.jumpscareStatus}
+                  role="status"
+                  aria-live="polite"
+                >
+                  <span className={styles.srOnly}>Video status: </span>
+                  {formatPlaybackStatus(jumpscareStatus)}
                 </p>
 
+                {jumpscareStatus === "blocked" && (
+                  <p className={styles.blockedPanel}>
+                    Autoplay blocked. Tap Retry Video to play with sound.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className={styles.jumpscareActions}>
+              {jumpscareStatus === "blocked" && (
                 <button
                   type="button"
                   className={styles.primaryButton}
@@ -161,10 +200,8 @@ export function ExperienceView({
                 >
                   Retry Video
                 </button>
-              </div>
-            )}
+              )}
 
-            <div className={styles.jumpscareActions}>
               {birthdayConfig.introduction.allowSkip && (
                 <button
                   type="button"
@@ -204,12 +241,8 @@ export function ExperienceView({
 
             <h1 id="reboot-title">Preparing the celebration…</h1>
 
-            <div className={styles.rebootBar} aria-hidden="true">
-              <span />
-            </div>
-
             <p role="status" aria-live="polite">
-              Almost there.
+              {describePreparationStage(preparationStage)}
             </p>
           </div>
         </section>
@@ -222,129 +255,18 @@ export function ExperienceView({
           className={viewClass(styles.birthdayView)}
           aria-labelledby="birthday-title"
         >
-          <div className={styles.birthdayComposition}>
-            <div className={styles.revealHeading}>
-              <p className={styles.eyebrow}>
-                {birthdayConfig.content.subtitle}
-              </p>
-
-              <h1 id="birthday-title" className={styles.displayTitle}>
-                {birthdayConfig.content.greeting}
-              </h1>
-
-              <p className={styles.birthdayMessage}>
-                {birthdayConfig.content.message}
-              </p>
-            </div>
-
-            <div className={styles.revealFooter}>
-              <button
-                type="button"
-                className={styles.primaryButton}
-                onClick={onContinueToIdentity}
-              >
-                Continue
-              </button>
-            </div>
-          </div>
+          <BirthdayGreetingSection onContinue={onContinueToIdentity} />
         </section>
       );
     }
 
     case "player-identity": {
-      const { recipient } = birthdayConfig;
-
-      const handleCardPointerMove = (
-        event: ReactPointerEvent<HTMLElement>,
-      ) => {
-        if (
-          event.pointerType !== "mouse" ||
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-          return;
-        }
-
-        const rect = event.currentTarget.getBoundingClientRect();
-
-        if (rect.width === 0 || rect.height === 0) {
-          return;
-        }
-
-        const offsetX = (event.clientX - rect.left) / rect.width - 0.5;
-        const offsetY = (event.clientY - rect.top) / rect.height - 0.5;
-
-        event.currentTarget.style.setProperty(
-          "--tilt-x",
-          `${(-offsetY * 3.5).toFixed(2)}deg`,
-        );
-        event.currentTarget.style.setProperty(
-          "--tilt-y",
-          `${(offsetX * 4.5).toFixed(2)}deg`,
-        );
-      };
-
-      const resetCardTilt = (event: ReactPointerEvent<HTMLElement>) => {
-        event.currentTarget.style.setProperty("--tilt-x", "0deg");
-        event.currentTarget.style.setProperty("--tilt-y", "0deg");
-      };
-
       return (
         <section
           className={viewClass(styles.identityView)}
           aria-labelledby="player-title"
         >
-          <article
-            className={styles.playerCard}
-            onPointerMove={handleCardPointerMove}
-            onPointerLeave={resetCardTilt}
-            onPointerCancel={resetCardTilt}
-          >
-            <header className={styles.profileHeader}>
-              <div className={styles.portraitSlot}>
-                <Image
-                  src={publicAssetPath(
-                    birthdayConfig.assets.portraitSrc,
-                  )}
-                  alt={`Portrait of ${recipient.displayName}`}
-                  fill
-                  sizes="(max-width: 600px) 96px, 112px"
-                  unoptimized
-                  className={styles.portraitImage}
-                />
-              </div>
-
-              <div className={styles.profileHeading}>
-                <p className={styles.cardLabel}>Birthday Profile</p>
-
-                <h1 id="player-title">{recipient.displayName}</h1>
-              </div>
-            </header>
-
-            <dl className={styles.cardStats}>
-              <div>
-                <dt>Age</dt>
-                <dd>{recipient.age}</dd>
-              </div>
-
-              <div>
-                <dt>Occupation</dt>
-                <dd>{recipient.occupation}</dd>
-              </div>
-
-              <div>
-                <dt>School</dt>
-                <dd>{recipient.schoolName}</dd>
-              </div>
-            </dl>
-
-            <button
-              type="button"
-              className={styles.primaryButton}
-              onClick={onContinueFromIdentity}
-            >
-              View Channel
-            </button>
-          </article>
+          <PlayerIdentitySection onContinue={onContinueFromIdentity} />
         </section>
       );
     }
@@ -370,26 +292,10 @@ export function ExperienceView({
           className={viewClass(styles.celebrationView)}
           aria-labelledby="celebration-title"
         >
-          <div className={styles.celebrationComposition}>
-            <p className={styles.eyebrow}>Celebration Unlocked</p>
-
-            <h1 id="celebration-title" className={styles.displayTitle}>
-              {birthdayConfig.celebration.trophyTitle}
-            </h1>
-
-            <div className={styles.levelFeature}>
-              <span className={styles.levelLabel}>Next Level</span>
-
-              <span className={styles.levelNumber}>
-                {birthdayConfig.celebration.nextLevel}
-              </span>
-            </div>
-
-            <p className={styles.birthdayMessage}>
-              {birthdayConfig.content.greeting}{" "}
-              {birthdayConfig.recipient.displayName}!
-            </p>
-          </div>
+          <FinalCelebrationSection
+            onExploreFullExperience={onExploreFullExperience}
+            showSceneFallback={showSceneFallback}
+          />
         </section>
       );
     }

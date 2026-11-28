@@ -44,23 +44,18 @@ export function useExperienceController() {
     );
   }, []);
 
-  // Fake loading and system reboot timers.
+  // Fake loading uses a fixed timer; system reboot is completed by the
+  // shell once 3D preparation is ready or has definitively fallen back.
   useEffect(() => {
-    if (state === "fake-loading") {
-      const timer = setTimeout(() => {
-        dispatch("LOADING_COMPLETED");
-      }, experienceTiming.fakeLoadingDurationMs);
-
-      return () => clearTimeout(timer);
+    if (state !== "fake-loading") {
+      return;
     }
 
-    if (state === "system-reboot") {
-      const timer = setTimeout(() => {
-        dispatch("REBOOT_COMPLETED");
-      }, experienceTiming.systemRebootDurationMs);
+    const timer = setTimeout(() => {
+      dispatch("LOADING_COMPLETED");
+    }, experienceTiming.fakeLoadingDurationMs);
 
-      return () => clearTimeout(timer);
-    }
+    return () => clearTimeout(timer);
   }, [state, dispatch]);
 
   // Automatically attempt jumpscare playback when its scene begins.
@@ -155,6 +150,14 @@ export function useExperienceController() {
     dispatch("CONTINUE_TO_CELEBRATION");
   }, [dispatch, state]);
 
+  const completeSystemReboot = useCallback(() => {
+    if (state !== "system-reboot") {
+      return;
+    }
+
+    dispatch("REBOOT_COMPLETED");
+  }, [dispatch, state]);
+
   return {
     state,
 
@@ -167,6 +170,7 @@ export function useExperienceController() {
     continueToIdentity,
     continueFromIdentity,
     continueToCelebration,
+    completeSystemReboot,
 
     handleBirthdayMusicError,
 

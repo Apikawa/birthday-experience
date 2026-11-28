@@ -1,0 +1,422 @@
+.journey {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding-top: var(--journey-nav-height, 0px);
+  background: #000;
+}
+
+.progressNav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.22);
+  background: rgba(3, 15, 24, 0.84);
+  color: #eaf7ff;
+  backdrop-filter: blur(14px);
+}
+
+.progressInner {
+  display: flex;
+  width: min(100%, 1180px);
+  min-height: 56px;
+  align-items: center;
+  gap: 18px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 40px);
+}
+
+.progressMeta {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.progressKicker {
+  color: rgba(125, 211, 252, 0.72);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.progressPosition {
+  color: var(--color-sky-bright);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.progressActiveLabel {
+  display: none;
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progressSteps {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.progressStep {
+  min-width: 0;
+}
+
+.stepButton {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(234, 247, 255, 0.72);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.stepButton:hover {
+  border-color: rgba(125, 211, 252, 0.32);
+  color: #f0f9ff;
+}
+
+.stepButton:focus-visible {
+  outline: 2px solid var(--color-sky-bright);
+  outline-offset: 2px;
+}
+
+.stepIndex {
+  color: rgba(125, 211, 252, 0.7);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.stepActive {
+  border-color: rgba(125, 211, 252, 0.42);
+  background: rgba(56, 189, 248, 0.14);
+  color: #f8fcff;
+  font-weight: 700;
+}
+
+.stepActive .stepIndex {
+  color: var(--color-sky-bright);
+}
+
+.navReturn {
+  min-height: 38px;
+  flex: 0 0 auto;
+  padding: 0 14px;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.section {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - var(--journey-nav-height, 0px));
+  min-height: calc(100svh - var(--journey-nav-height, 0px));
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 80px)
+    calc(160px + env(safe-area-inset-bottom));
+}
+
+.ambient {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(0, var(--ambient-shift, 0px), 0);
+  will-change: transform;
+}
+
+.ambientOrb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.greetingAmbient {
+  opacity: 0.72;
+}
+
+.greetingOrb {
+  top: -18%;
+  right: 8%;
+  left: 8%;
+  height: min(72vw, 520px);
+  background: radial-gradient(
+    circle,
+    rgba(125, 211, 252, 0.3) 0%,
+    rgba(125, 211, 252, 0) 68%
+  );
+}
+
+.showcaseAmbient {
+  opacity: 0.9;
+}
+
+.showcaseOrbLeft,
+.showcaseOrbRight {
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(56, 189, 248, 0) 68%
+  );
+}
+
+.showcaseOrbLeft {
+  top: 4%;
+  left: -8%;
+  width: min(44vw, 420px);
+  height: min(44vw, 420px);
+}
+
+.showcaseOrbRight {
+  right: -6%;
+  bottom: 2%;
+  width: min(40vw, 380px);
+  height: min(40vw, 380px);
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.12) 0%,
+    rgba(34, 211, 238, 0) 68%
+  );
+}
+
+.finalAmbient {
+  opacity: 0.62;
+}
+
+.finalOrbTop,
+.finalOrbBottom {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+.finalOrbTop {
+  top: -18%;
+  left: 10%;
+  width: min(60vw, 540px);
+  height: min(60vw, 540px);
+}
+
+.finalOrbBottom {
+  right: -6%;
+  bottom: -20%;
+  width: min(52vw, 480px);
+  height: min(52vw, 480px);
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.24) 0%,
+    rgba(56, 189, 248, 0) 68%
+  );
+}
+
+.sectionContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.finalContent {
+  flex-direction: column;
+  gap: 32px;
+}
+
+.greetingSection,
+.identitySection,
+.finalSection {
+  color-scheme: light;
+}
+
+.showcaseSection {
+  color-scheme: dark;
+}
+
+.finalActions {
+  display: flex;
+  width: min(100%, 1120px);
+  justify-content: center;
+}
+
+.backButton {
+  min-width: 220px;
+}
+
+.revealEnabled .section > .sectionContent {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealEnabled .greetingSection > .sectionContent {
+  transform: translate3d(0, 18px, 0);
+  transition-duration: 640ms;
+}
+
+.revealEnabled .identitySection > .sectionContent {
+  transform: translate3d(0, 16px, 0);
+  transition-duration: 600ms;
+}
+
+.revealEnabled .showcaseSection > .sectionContent {
+  transform: translate3d(0, 14px, 0);
+  transition-duration: 620ms;
+}
+
+.revealEnabled .finalSection > .sectionContent {
+  transform: none;
+  transition-property: opacity;
+  transition-duration: 680ms;
+  transition-delay: 60ms;
+}
+
+.revealEnabled .revealVisible > .sectionContent {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 860px) {
+  .section {
+    gap: 28px;
+    padding-right: clamp(20px, 6vw, 48px);
+    padding-left: clamp(20px, 6vw, 48px);
+  }
+
+  .finalContent {
+    gap: 28px;
+  }
+
+  .progressInner {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .progressInner {
+    min-height: 52px;
+    gap: 10px;
+    padding: 6px 14px;
+  }
+
+  .progressMeta {
+    flex: 0 1 auto;
+    max-width: 48%;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .progressKicker {
+    display: none;
+  }
+
+  .progressActiveLabel {
+    display: block;
+  }
+
+  .progressSteps {
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+
+  .stepButton {
+    width: 36px;
+    min-height: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .stepLabel {
+    display: none;
+  }
+
+  .navReturn {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    min-height: calc(100vh - var(--journey-nav-height, 0px));
+    min-height: calc(100svh - var(--journey-nav-height, 0px));
+    padding: 56px 20px calc(180px + env(safe-area-inset-bottom));
+  }
+
+  .backButton {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 380px) {
+  .progressActiveLabel {
+    font-size: 0.72rem;
+  }
+
+  .stepButton {
+    width: 34px;
+    min-height: 34px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ambient {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepButton,
+  .navReturn {
+    transition: none;
+  }
+
+  .ambient {
+    transform: none !important;
+  }
+
+  .revealEnabled .section > .sectionContent,
+  .revealEnabled .revealVisible > .sectionContent {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

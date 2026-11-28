@@ -1,4 +1,7 @@
-import type { PointerEvent as ReactPointerEvent } from "react";
+import type {
+  ElementType,
+  PointerEvent as ReactPointerEvent,
+} from "react";
 
 import {
   formatCreatorMetric,
@@ -13,10 +16,14 @@ import styles from "./creator-showcase-view.module.css";
 
 const MAX_TILT_DEGREES = 4.5;
 
+export type HeadingLevel = "h1" | "h2" | "h3";
+
 type CreatorShowcaseViewProps = {
   creator?: CreatorIdentityConfig;
   snapshot: CreatorChannelSnapshot;
   onContinueToCelebration: () => void;
+  headingLevel?: HeadingLevel;
+  headingId?: string;
 };
 
 function clamp(value: number, min: number, max: number): number {
@@ -46,7 +53,10 @@ export function CreatorShowcaseView({
   creator,
   snapshot,
   onContinueToCelebration,
+  headingLevel = "h1",
+  headingId = "creator-showcase-title",
 }: CreatorShowcaseViewProps) {
+  const Heading: ElementType = headingLevel;
   const displayName =
     snapshot.displayName?.trim() || "Channel name not available";
   const handle = (snapshot.handle ?? creator?.handle)?.trim();
@@ -101,7 +111,7 @@ export function CreatorShowcaseView({
         onPointerMove={handlePanelPointerMove}
         onPointerLeave={resetPanelTilt}
         onPointerCancel={resetPanelTilt}
-        aria-labelledby="creator-showcase-title"
+        aria-labelledby={headingId}
       >
         <div className={styles.topline}>
           <p className={styles.eyebrow}>Creator Showcase</p>
@@ -144,9 +154,9 @@ export function CreatorShowcaseView({
           )}
 
           <div className={styles.identityText}>
-            <h1 id="creator-showcase-title" className={styles.channelName}>
+            <Heading id={headingId} className={styles.channelName}>
               {displayName}
-            </h1>
+            </Heading>
 
             {handle && (
               <p className={styles.handle}>{formatHandle(handle)}</p>

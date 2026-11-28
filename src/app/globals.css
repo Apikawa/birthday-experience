@@ -20,6 +20,22 @@ body {
   overflow-x: hidden;
 }
 
+/* Hide visual scrollbars without changing overflow or native scrolling. */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 body {
   display: flex;
   min-height: 100%;
