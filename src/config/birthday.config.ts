@@ -16,7 +16,7 @@ export const birthdayConfig = {
     displayName: "RASHYA FAHREZZY",
     age: 17,
     occupation: "Vocational School Student",
-    schoolName: "SCHOOL_NAME",
+    schoolName: "SMK MEKARWANGI INSAN CENDEKIA",
 
     creator,
   },
