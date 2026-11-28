@@ -21,13 +21,13 @@ type MusicPlayerProps = {
 
 function formatPlaybackStatus(status: MediaPlaybackStatus): string {
   const labels: Record<MediaPlaybackStatus, string> = {
-    idle: "Belum diputar",
-    loading: "Memuat",
-    playing: "Diputar",
-    blocked: "Diblokir — ketuk Putar",
-    paused: "Dijeda",
-    ended: "Selesai",
-    error: "File tidak tersedia",
+    idle: "Not played yet",
+    loading: "Loading",
+    playing: "Playing",
+    blocked: "Blocked — tap Play",
+    paused: "Paused",
+    ended: "Finished",
+    error: "File unavailable",
   };
 
   return labels[status];
@@ -109,16 +109,16 @@ export function MusicPlayer({
 }: MusicPlayerProps) {
   const activeTrack = tracks[activeTrackIndex];
   const isPlaying = status === "playing";
-  const playLabel = isPlaying ? "Jeda musik" : "Putar musik";
+  const playLabel = isPlaying ? "Pause music" : "Play music";
   const hasMultipleTracks = tracks.length > 1;
 
   return (
-    <section className={styles.dock} aria-label="Pemutar musik latar">
+    <section className={styles.dock} aria-label="Background music player">
       <div className={styles.trackInfo}>
-        <span className={styles.dockLabel}>Musik latar</span>
+        <span className={styles.dockLabel}>Background Music</span>
 
         <span className={styles.trackTitle} title={activeTrack?.title}>
-          {activeTrack?.title ?? "Tidak ada trek"}
+          {activeTrack?.title ?? "No track available"}
         </span>
 
         <p className={styles.status} role="status" aria-live="polite">
@@ -132,7 +132,7 @@ export function MusicPlayer({
           className={styles.iconButton}
           onClick={onPrevious}
           disabled={!hasMultipleTracks}
-          aria-label="Trek sebelumnya"
+          aria-label="Previous track"
         >
           <PreviousIcon />
         </button>
@@ -152,7 +152,7 @@ export function MusicPlayer({
           className={styles.iconButton}
           onClick={onNext}
           disabled={!hasMultipleTracks}
-          aria-label="Trek berikutnya"
+          aria-label="Next track"
         >
           <NextIcon />
         </button>
@@ -163,7 +163,7 @@ export function MusicPlayer({
           type="button"
           className={styles.iconButton}
           onClick={() => onToggleMute(!muted)}
-          aria-label={muted ? "Nyalakan suara" : "Matikan suara"}
+          aria-label={muted ? "Unmute" : "Mute"}
           aria-pressed={muted}
         >
           {muted ? <MutedIcon /> : <VolumeIcon />}
@@ -185,7 +185,7 @@ export function MusicPlayer({
               onToggleMute(false);
             }
           }}
-          aria-label="Volume musik"
+          aria-label="Music volume"
         />
       </div>
     </section>

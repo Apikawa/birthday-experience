@@ -24,13 +24,13 @@ type ExperienceViewProps = {
 
 function formatPlaybackStatus(status: MediaPlaybackStatus): string {
   const labels: Record<MediaPlaybackStatus, string> = {
-    idle: "Belum diputar",
-    loading: "Memuat",
-    playing: "Diputar",
-    blocked: "Diblokir",
-    paused: "Dijeda",
-    ended: "Selesai",
-    error: "Tidak tersedia",
+    idle: "Not played yet",
+    loading: "Loading",
+    playing: "Playing",
+    blocked: "Blocked",
+    paused: "Paused",
+    ended: "Finished",
+    error: "Not Available",
   };
 
   return labels[status];
@@ -72,14 +72,14 @@ export function ExperienceView({
               </h1>
 
               <p className={styles.introText}>
-                Sebuah pengalaman ulang tahun singkat untuk{" "}
+                A short birthday experience for{" "}
                 {birthdayConfig.recipient.displayName}.
               </p>
 
               {birthdayConfig.introduction.jumpscareEnabled && (
                 <p className={styles.notice}>
-                  <strong>Sebelum dimulai:</strong> pengalaman ini berisi video
-                  kejutan dengan suara.
+                  <strong>Before you begin:</strong> this experience includes a
+                  surprise video with sound.
                 </p>
               )}
 
@@ -88,7 +88,7 @@ export function ExperienceView({
                 className={styles.primaryButton}
                 onClick={onStart}
               >
-                Mulai pengalaman
+                Start Experience
               </button>
             </div>
 
@@ -114,12 +114,12 @@ export function ExperienceView({
               <span />
             </div>
 
-            <p className={styles.eyebrow}>Menyiapkan</p>
+            <p className={styles.eyebrow}>Getting Ready</p>
 
-            <h1 id="loading-title">Memuat kejutan…</h1>
+            <h1 id="loading-title">Loading your surprise…</h1>
 
             <p role="status" aria-live="polite">
-              Sebentar ya.
+              Just a moment.
             </p>
           </div>
         </section>
@@ -133,7 +133,7 @@ export function ExperienceView({
           aria-labelledby="jumpscare-title"
         >
           <h1 id="jumpscare-title" className={styles.srOnly}>
-            Video kejutan
+            Surprise video
           </h1>
 
           <div className={styles.jumpscareControls}>
@@ -141,15 +141,15 @@ export function ExperienceView({
               <span className={styles.statusDot} aria-hidden="true" />
 
               <p className={styles.status} role="status" aria-live="polite">
-                Status video: {formatPlaybackStatus(jumpscareStatus)}
+                Video status: {formatPlaybackStatus(jumpscareStatus)}
               </p>
             </div>
 
             {jumpscareStatus === "blocked" && (
               <div className={styles.blockedPanel}>
                 <p>
-                  Browser memblokir pemutaran otomatis. Klik tombol di bawah
-                  untuk memutar video dengan suara.
+                  Your browser blocked autoplay. Click the button below to play
+                  the video with sound.
                 </p>
 
                 <button
@@ -157,7 +157,7 @@ export function ExperienceView({
                   className={styles.primaryButton}
                   onClick={onRetryJumpscare}
                 >
-                  Putar ulang video
+                  Retry Video
                 </button>
               </div>
             )}
@@ -169,7 +169,7 @@ export function ExperienceView({
                   className={styles.secondaryButton}
                   onClick={onSkipJumpscare}
                 >
-                  Lewati kejutan
+                  Skip Surprise
                 </button>
               )}
 
@@ -180,7 +180,7 @@ export function ExperienceView({
                     className={styles.secondaryButton}
                     onClick={onContinueWithoutJumpscare}
                   >
-                    Lanjut tanpa video
+                    Continue Without Video
                   </button>
                 )}
             </div>
@@ -198,16 +198,16 @@ export function ExperienceView({
           <div className={styles.transitionCard}>
             <span className={styles.rebootMark} aria-hidden="true" />
 
-            <p className={styles.eyebrow}>Transisi sistem</p>
+            <p className={styles.eyebrow}>System Transition</p>
 
-            <h1 id="reboot-title">Menyiapkan perayaan…</h1>
+            <h1 id="reboot-title">Preparing the celebration…</h1>
 
             <div className={styles.rebootBar} aria-hidden="true">
               <span />
             </div>
 
             <p role="status" aria-live="polite">
-              Sebentar lagi.
+              Almost there.
             </p>
           </div>
         </section>
@@ -241,7 +241,7 @@ export function ExperienceView({
                 className={styles.primaryButton}
                 onClick={onContinueToIdentity}
               >
-                Lanjut
+                Continue
               </button>
             </div>
           </div>
@@ -301,17 +301,17 @@ export function ExperienceView({
               <div
                 className={styles.portraitSlot}
                 role="img"
-                aria-label="Foto profil belum tersedia"
+                aria-label="Profile photo not available"
               >
                 <span className={styles.portraitFrame} aria-hidden="true" />
 
                 <span className={styles.portraitLabel} aria-hidden="true">
-                  Foto profil
+                  Profile photo
                 </span>
               </div>
 
               <div className={styles.profileHeading}>
-                <p className={styles.cardLabel}>Profil ulang tahun</p>
+                <p className={styles.cardLabel}>Birthday Profile</p>
 
                 <h1 id="player-title">{recipient.displayName}</h1>
               </div>
@@ -319,17 +319,17 @@ export function ExperienceView({
 
             <dl className={styles.cardStats}>
               <div>
-                <dt>Usia</dt>
+                <dt>Age</dt>
                 <dd>{recipient.age}</dd>
               </div>
 
               <div>
-                <dt>Pekerjaan</dt>
+                <dt>Occupation</dt>
                 <dd>{recipient.occupation}</dd>
               </div>
 
               <div>
-                <dt>Sekolah</dt>
+                <dt>School</dt>
                 <dd>{recipient.schoolName}</dd>
               </div>
             </dl>
@@ -339,7 +339,7 @@ export function ExperienceView({
               className={styles.primaryButton}
               onClick={onContinueFromIdentity}
             >
-              Lihat kanal
+              View Channel
             </button>
           </article>
         </section>
@@ -368,14 +368,14 @@ export function ExperienceView({
           aria-labelledby="celebration-title"
         >
           <div className={styles.celebrationComposition}>
-            <p className={styles.eyebrow}>Perayaan terbuka</p>
+            <p className={styles.eyebrow}>Celebration Unlocked</p>
 
             <h1 id="celebration-title" className={styles.displayTitle}>
               {birthdayConfig.celebration.trophyTitle}
             </h1>
 
             <div className={styles.levelFeature}>
-              <span className={styles.levelLabel}>Level berikutnya</span>
+              <span className={styles.levelLabel}>Next Level</span>
 
               <span className={styles.levelNumber}>
                 {birthdayConfig.celebration.nextLevel}

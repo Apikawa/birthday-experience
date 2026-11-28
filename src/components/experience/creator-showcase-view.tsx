@@ -48,15 +48,15 @@ export function CreatorShowcaseView({
   onContinueToCelebration,
 }: CreatorShowcaseViewProps) {
   const displayName =
-    snapshot.displayName?.trim() || "Nama channel belum tersedia";
+    snapshot.displayName?.trim() || "Channel name not available";
   const handle = (snapshot.handle ?? creator?.handle)?.trim();
   const platform = creator?.platform ?? "YouTube";
   const profileImageUrl = resolveCreatorImageUrl(
     snapshot.profileImageUrl,
   );
   const avatarLabel = profileImageUrl
-    ? `Foto profil ${displayName}`
-    : "Foto profil channel belum tersedia";
+    ? `Profile photo of ${displayName}`
+    : "Channel profile photo not available";
 
   const handlePanelPointerMove = (
     event: ReactPointerEvent<HTMLElement>,
@@ -156,17 +156,17 @@ export function CreatorShowcaseView({
 
         <dl className={styles.stats}>
           <div className={styles.stat}>
-            <dt>Subscriber</dt>
+            <dt>Subscribers</dt>
             <dd>{formatCreatorMetric(snapshot.subscribers)}</dd>
           </div>
 
           <div className={styles.stat}>
-            <dt>Total penayangan</dt>
+            <dt>Total Views</dt>
             <dd>{formatCreatorMetric(snapshot.totalViews)}</dd>
           </div>
 
           <div className={styles.stat}>
-            <dt>Video publik</dt>
+            <dt>Videos</dt>
             <dd>{formatCreatorMetric(snapshot.videoCount)}</dd>
           </div>
         </dl>
@@ -177,7 +177,7 @@ export function CreatorShowcaseView({
             className={styles.continueButton}
             onClick={onContinueToCelebration}
           >
-            Lihat perayaan
+            Continue
           </button>
         </div>
       </article>

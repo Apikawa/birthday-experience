@@ -12,17 +12,17 @@ export function hasCreatorShowcase(
 
 export function formatCreatorMetric(metric: CreatorMetric): string {
   if (metric.status === "hidden") {
-    return "Disembunyikan";
+    return "Hidden";
   }
 
   if (
     metric.status === "available" &&
     typeof metric.value === "number"
   ) {
-    return new Intl.NumberFormat("id-ID").format(metric.value);
+    return new Intl.NumberFormat("en-US").format(metric.value);
   }
 
-  return "Belum tersedia";
+  return "Not Available";
 }
 
 export function resolveCreatorImageUrl(
