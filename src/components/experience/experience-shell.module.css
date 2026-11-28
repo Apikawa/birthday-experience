@@ -1,0 +1,781 @@
+.shell {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: #000;
+}
+
+.mediaLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #000;
+  pointer-events: none;
+}
+
+.mediaHidden {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaHidden .video {
+  width: 1px;
+  height: 1px;
+  object-fit: contain;
+}
+
+.view {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 80px);
+  animation: view-in 320ms ease-out both;
+}
+
+.withMusicDock {
+  padding-bottom: calc(128px + env(safe-area-inset-bottom));
+}
+
+.introView {
+  color: #eaf7ff;
+  background:
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(56, 189, 248, 0.14) 0%,
+      rgba(56, 189, 248, 0) 30%
+    ),
+    #000;
+}
+
+.introView::before {
+  position: absolute;
+  top: clamp(24px, 5vw, 72px);
+  right: clamp(24px, 5vw, 72px);
+  width: min(28vw, 320px);
+  height: 1px;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    rgba(125, 211, 252, 0),
+    rgba(125, 211, 252, 0.5)
+  );
+}
+
+.introLayout {
+  display: grid;
+  width: min(100%, 1100px);
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.55fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 96px);
+}
+
+.introCopy {
+  display: flex;
+  max-width: 660px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 30px);
+  text-align: left;
+}
+
+.eyebrow {
+  color: var(--color-sky);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(0.72rem, 1.2vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.displayTitle {
+  max-width: 12ch;
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.introText,
+.birthdayMessage {
+  max-width: 58ch;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.7;
+}
+
+.introText {
+  color: rgba(234, 247, 255, 0.72);
+}
+
+.notice {
+  width: 100%;
+  max-width: 560px;
+  padding: 18px 22px;
+  border-left: 2px solid var(--color-sky);
+  background: rgba(125, 211, 252, 0.06);
+  color: rgba(234, 247, 255, 0.86);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.notice strong {
+  color: var(--color-sky-bright);
+  font-weight: 650;
+}
+
+.introAside {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  color: rgba(125, 211, 252, 0.7);
+  text-align: right;
+}
+
+.asideIndex {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(7rem, 18vw, 15rem);
+  font-weight: 300;
+  letter-spacing: -0.12em;
+  line-height: 0.8;
+}
+
+.asideCaption {
+  margin-top: 18px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.primaryButton {
+  border: 1px solid var(--color-sky);
+  background: var(--color-sky);
+  color: #04121d;
+}
+
+.primaryButton:hover {
+  border-color: var(--color-sky-bright);
+  background: var(--color-sky-bright);
+  transform: translateY(-2px);
+}
+
+.primaryButton:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.secondaryButton {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.secondaryButton:hover {
+  border-color: var(--color-sky-bright);
+  color: var(--color-sky-bright);
+  transform: translateY(-2px);
+}
+
+.secondaryButton:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 3px solid var(--color-sky-bright);
+  outline-offset: 3px;
+}
+
+.loadingView,
+.rebootView {
+  color: #eaf7ff;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(56, 189, 248, 0.08) 0%,
+      rgba(56, 189, 248, 0) 38%
+    ),
+    #03080e;
+}
+
+.loadingCard,
+.transitionCard {
+  display: flex;
+  width: min(100%, 540px);
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.loadingCard h1,
+.transitionCard h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.loadingCard p:last-child,
+.transitionCard p:last-child {
+  color: rgba(234, 247, 255, 0.62);
+  font-size: 0.95rem;
+}
+
+.progressTrack,
+.rebootBar {
+  width: min(320px, 78vw);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.16);
+}
+
+.progressTrack span,
+.rebootBar span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-sky);
+  animation: progress-sweep 1600ms ease-in-out infinite;
+}
+
+.rebootMark {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 8px rgba(125, 211, 252, 0.06);
+}
+
+.jumpscareView {
+  justify-content: flex-end;
+  padding-bottom: clamp(24px, 6vh, 72px);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.36) 34%,
+    rgba(0, 0, 0, 0) 68%
+  );
+  color: #ffffff;
+}
+
+.jumpscareControls {
+  display: flex;
+  width: min(100%, 680px);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.76);
+  text-align: center;
+}
+
+.controlMeta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--color-sky);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}
+
+.status {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.blockedPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.jumpscareActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.birthdayView {
+  color: #0b3a57;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    linear-gradient(165deg, #f3fbff 0%, #d9f1ff 54%, #bde7ff 100%);
+  color-scheme: light;
+}
+
+.birthdayComposition {
+  display: flex;
+  width: min(100%, 860px);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(36px, 7vh, 72px);
+}
+
+.revealHeading {
+  display: flex;
+  max-width: 700px;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 3vw, 26px);
+  text-align: center;
+}
+
+.revealHeading .displayTitle {
+  max-width: 14ch;
+  color: #052e47;
+}
+
+.revealHeading .eyebrow {
+  color: #0284c7;
+}
+
+.birthdayMessage {
+  color: #22506c;
+}
+
+.revealFooter {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.identityView {
+  color: #0b3a57;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    linear-gradient(160deg, #eef9ff 0%, #c9e9ff 100%);
+  color-scheme: light;
+}
+
+.playerCard {
+  display: flex;
+  width: min(100%, 580px);
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(26px, 5vw, 44px);
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 30px 80px rgba(12, 74, 110, 0.12);
+  text-align: left;
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+}
+
+.profileHeader {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 32px);
+}
+
+.portraitSlot {
+  position: relative;
+  display: flex;
+  width: 112px;
+  height: 132px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  border-radius: 4px;
+  background: rgba(219, 234, 254, 0.46);
+  color: #47768f;
+}
+
+.portraitFrame {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(2, 132, 199, 0.42);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.portraitFrame::after {
+  position: absolute;
+  right: -2px;
+  bottom: -11px;
+  left: -2px;
+  height: 30px;
+  border: 1px solid rgba(2, 132, 199, 0.42);
+  border-radius: 18px 18px 0 0;
+  content: "";
+}
+
+.portraitLabel {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profileHeading h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.cardLabel {
+  color: #0284c7;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cardStats {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(2, 132, 199, 0.16);
+}
+
+.cardStats div {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.4fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(2, 132, 199, 0.16);
+}
+
+.cardStats dt {
+  color: #47768f;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cardStats dd {
+  color: #0b3a57;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.playerCard .primaryButton {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.celebrationView {
+  color: #062f48;
+  background:
+    radial-gradient(
+      circle at 50% 36%,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    linear-gradient(160deg, #eaf8ff 0%, #9fd8ff 60%, #6cc7f8 100%);
+  color-scheme: light;
+}
+
+.celebrationComposition {
+  display: flex;
+  width: min(100%, 760px);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 4vw, 34px);
+  text-align: center;
+}
+
+.celebrationComposition .eyebrow {
+  color: #0369a1;
+}
+
+.celebrationComposition .displayTitle {
+  max-width: 16ch;
+  color: #052e47;
+}
+
+.levelFeature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 44px 24px;
+  border-top: 1px solid rgba(3, 105, 161, 0.28);
+  border-bottom: 1px solid rgba(3, 105, 161, 0.28);
+}
+
+.levelLabel {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.levelNumber {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(4.5rem, 15vw, 9rem);
+  font-weight: 300;
+  letter-spacing: -0.1em;
+  line-height: 0.95;
+}
+
+.celebrationComposition .birthdayMessage {
+  color: #174963;
+  font-weight: 600;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progress-sweep {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (max-width: 860px) {
+  .introLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .introAside {
+    align-self: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .asideIndex {
+    font-size: clamp(5rem, 24vw, 9rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .view {
+    padding: 28px 20px;
+  }
+
+  .displayTitle {
+    max-width: 100%;
+    font-size: clamp(2.8rem, 15vw, 4.5rem);
+  }
+
+  .introCopy {
+    gap: 20px;
+  }
+
+  .notice {
+    padding: 16px;
+  }
+
+  .introAside {
+    display: none;
+  }
+
+  .jumpscareControls {
+    gap: 16px;
+  }
+
+  .withMusicDock {
+    padding-bottom: calc(168px + env(safe-area-inset-bottom));
+  }
+
+  .jumpscareActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .jumpscareActions .primaryButton,
+  .jumpscareActions .secondaryButton {
+    width: 100%;
+  }
+
+  .revealFooter > .primaryButton {
+    width: 100%;
+  }
+
+  .profileHeader {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .profileHeading {
+    order: -1;
+  }
+
+  .portraitSlot {
+    width: 96px;
+    height: 116px;
+  }
+
+  .cardStats div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .cardStats dd {
+    text-align: left;
+  }
+
+  .playerCard .primaryButton {
+    align-self: stretch;
+  }
+
+  .levelFeature {
+    width: 100%;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    padding: 0 18px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .playerCard {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view {
+    animation: none;
+  }
+
+  .playerCard {
+    transform: none;
+    transition: none;
+  }
+
+  .progressTrack span,
+  .rebootBar span {
+    animation: none;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    transition: none;
+  }
+
+  .primaryButton:hover,
+  .secondaryButton:hover,
+  .primaryButton:active,
+  .secondaryButton:active {
+    transform: none;
+  }
+}

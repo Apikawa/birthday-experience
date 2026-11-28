@@ -1,0 +1,185 @@
+.dock {
+  position: fixed;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 3;
+  display: grid;
+  width: min(760px, calc(100% - 32px));
+  grid-template-columns: minmax(0, 1fr) auto minmax(140px, 0.8fr);
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px;
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  border-radius: 8px;
+  background: rgba(4, 18, 29, 0.96);
+  box-shadow: 0 18px 45px rgba(4, 18, 29, 0.22);
+  color: #eaf7ff;
+  transform: translateX(-50%);
+}
+
+.trackInfo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dockLabel {
+  color: var(--color-sky);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.trackTitle {
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  color: rgba(234, 247, 255, 0.62);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.transport,
+.volumeGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volumeGroup {
+  min-width: 0;
+}
+
+.iconButton,
+.playButton {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.iconButton {
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  background: transparent;
+  color: var(--color-sky-bright);
+}
+
+.iconButton:hover:not(:disabled) {
+  border-color: var(--color-sky-bright);
+  background: rgba(125, 211, 252, 0.1);
+}
+
+.iconButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.playButton {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-sky);
+  background: var(--color-sky);
+  color: #04121d;
+}
+
+.playButton:hover {
+  border-color: var(--color-sky-bright);
+  background: var(--color-sky-bright);
+  transform: translateY(-1px);
+}
+
+.iconButton:active:not(:disabled),
+.playButton:active {
+  transform: scale(0.96);
+}
+
+.iconButton:focus-visible,
+.playButton:focus-visible,
+.volumeSlider:focus-visible {
+  outline: 3px solid var(--color-sky-bright);
+  outline-offset: 3px;
+}
+
+.iconButton svg,
+.playButton svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.playButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.volumeSlider {
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  accent-color: var(--color-sky);
+  cursor: pointer;
+}
+
+@media (max-width: 680px) {
+  .dock {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding: 10px 12px;
+  }
+
+  .volumeGroup {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 380px) {
+  .dock {
+    width: min(100% - 20px, 760px);
+  }
+
+  .dockLabel {
+    display: none;
+  }
+
+  .iconButton {
+    width: 38px;
+    height: 38px;
+  }
+
+  .playButton {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconButton,
+  .playButton {
+    transition: none;
+  }
+
+  .iconButton:hover:not(:disabled),
+  .playButton:hover,
+  .iconButton:active:not(:disabled),
+  .playButton:active {
+    transform: none;
+  }
+}
