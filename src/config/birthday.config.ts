@@ -13,7 +13,7 @@ const creator = {
 
 export const birthdayConfig = {
   recipient: {
-    displayName: "FRIEND_NAME",
+    displayName: "RASHYA FAHREZZY",
     age: 17,
     occupation: "Vocational School Student",
     schoolName: "SCHOOL_NAME",
@@ -24,7 +24,7 @@ export const birthdayConfig = {
   content: {
     greeting: "Happy Birthday!",
     subtitle: "LEVEL 17 — A NEW CHAPTER",
-    message: "May this year bring plenty of new experiences and achievements. Keep growing and keep grinding!",
+    message: "May this year bring plenty of new experiences and achievements. Walaupun Ulang tahunya kemarin tapi web nya baru jadi sekarang, Keep growing and keep grinding!",
   },
 
   introduction: {

@@ -1,6 +1,8 @@
+import Image from "next/image";
 import type { PointerEvent as ReactPointerEvent } from "react";
 
 import { birthdayConfig } from "@/config/birthday.config";
+import { publicAssetPath } from "@/config/paths";
 import { creatorChannelSnapshot } from "@/data/creator-channel.generated";
 import type { ExperienceState } from "@/types/experience";
 import type { MediaPlaybackStatus } from "@/types/media";
@@ -298,16 +300,17 @@ export function ExperienceView({
             onPointerCancel={resetCardTilt}
           >
             <header className={styles.profileHeader}>
-              <div
-                className={styles.portraitSlot}
-                role="img"
-                aria-label="Profile photo not available"
-              >
-                <span className={styles.portraitFrame} aria-hidden="true" />
-
-                <span className={styles.portraitLabel} aria-hidden="true">
-                  Profile photo
-                </span>
+              <div className={styles.portraitSlot}>
+                <Image
+                  src={publicAssetPath(
+                    birthdayConfig.assets.portraitSrc,
+                  )}
+                  alt={`Portrait of ${recipient.displayName}`}
+                  fill
+                  sizes="(max-width: 600px) 96px, 112px"
+                  unoptimized
+                  className={styles.portraitImage}
+                />
               </div>
 
               <div className={styles.profileHeading}>
